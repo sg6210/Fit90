@@ -1,35 +1,21 @@
-FIT90 PRO — INSTALACIÓN Y USO
+FIT90 PRO - INSTALACIÓN
 
-PUBLICAR EN GITHUB PAGES
-1. Abre tu repositorio GitHub llamado fit90.
-2. Entra en Code > Add file > Upload files.
-3. Sube TODOS los archivos de esta carpeta, directamente a la raíz del repositorio.
-   Debes reemplazar los archivos anteriores si GitHub pregunta.
-4. En Commit changes guarda en la rama main.
-5. En Settings > Pages configura:
-   Source: Deploy from a branch
-   Branch: main
-   Folder: / (root)
-   Guarda.
-6. Espera a que GitHub Pages muestre el enlace publicado.
-   Normalmente será https://TU-USUARIO.github.io/fit90/
-7. Abre ese enlace en Chrome en tu Samsung. Menú ⋮ > Instalar aplicación
-   o Añadir a pantalla de inicio.
+1. Descomprime este ZIP en tu computadora.
+2. Sube TODOS los archivos y carpetas de Fit90_Pro_Actualizada a la raíz de tu repositorio GitHub fit90.
+3. En GitHub entra a Settings > Pages.
+4. En Build and deployment selecciona Deploy from a branch, branch main y carpeta /(root). Guarda.
+5. Espera a que GitHub Pages publique el sitio.
+6. Abre la dirección de GitHub Pages en Chrome de tu Samsung. En el menú ⋮ selecciona Instalar aplicación o Añadir a pantalla de inicio.
 
-CONTENIDO
-- Navegación por páginas: resumen, entrenamientos, calendario, historial y ajustes.
-- Calendario con ✓ completado, X no hice ejercicio y · sin registro.
-- Historial inicial basado en el contexto disponible del chat. Las fechas no confirmadas
-  se dejan como sin registro.
-- Biblioteca de movimientos con ilustraciones y enlaces a búsquedas de videos.
-- Registro de agua con vaso inicial de 704 ml.
-- Exportación del historial en JSON.
-- Almacenamiento local del navegador y caché PWA.
+NOVEDADES
+- Inicio con fecha y rutina del día; cada día abre su rutina completa.
+- Calentamiento, ejercicios, tiempos/repeticiones, descansos de 45 segundos y enfriamiento.
+- Recomendaciones de técnica dentro de cada ejercicio.
+- Página con el canal de Diana Conforti Fit y los 12 enlaces de Instagram compartidos.
+- Calendario: ✓ entrenaste, X no entrenaste, punto = sin registro.
+- Corrección inicial del historial: 18, 19 y 20 de noviembre de 2026 como días entrenados; otros días quedan sin registro.
 
 IMPORTANTE
-- La app no puede importar automáticamente el historial completo de ChatGPT.
-- Las ilustraciones son guías visuales, no sustituyen una demostración profesional.
-- Los enlaces de video abren resultados de YouTube y requieren internet.
-- Los datos quedan en este dispositivo. Exporta copias periódicamente.
-- Las notificaciones pueden no funcionar si Android suspende/cierra Chrome.
-- Fit90 no es una aplicación médica. Si un movimiento produce dolor, detente.
+Los enlaces de Instagram se guardan como referencias, pero no fue posible verificar automáticamente el contenido de los Reels. Revisa cada ejercicio antes de incorporarlo. Por las molestias de rodillas, espalda baja y brazos que comentaste, evita entrenar con dolor y consulta a un profesional antes de añadir sentadillas, saltos, planchas o peso.
+
+Los datos se guardan en el almacenamiento local del navegador. Exporta el historial periódicamente. GitHub Pages no convierte el proyecto en APK; se instala como aplicación web (PWA). Android puede limitar temporizadores y notificaciones cuando la app está en segundo plano.

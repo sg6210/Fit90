@@ -1,12 +1,11 @@
 {
-  "name": "Fit90 — Tu progreso",
+  "name": "Fit90 Pro",
   "short_name": "Fit90",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0c111b",
   "theme_color": "#101522",
-  "description": "Entrenamiento, calendario e historial personal de 90 días.",
   "icons": [
     {
       "src": "icon.svg",

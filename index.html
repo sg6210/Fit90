@@ -1,93 +1,20 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101522">
-  <meta name="description" content="Fit90: tu entrenamiento, calendario y progreso de 90 días.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <title>Fit90 — Tu progreso</title>
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand"><span class="brand-mark">F</span><span>FIT<span class="brand-accent">90</span><small>YOUR STRONGER SELF</small></span></div>
-      <div class="side-label">MENÚ</div>
-      <nav class="side-nav">
-        <button class="nav-btn active" data-page="home"><span>◫</span> Resumen</button>
-        <button class="nav-btn" data-page="workouts"><span>✦</span> Entrenamientos</button>
-        <button class="nav-btn" data-page="calendar"><span>▦</span> Calendario</button>
-        <button class="nav-btn" data-page="history"><span>◷</span> Historial</button>
-        <button class="nav-btn" data-page="settings"><span>⚙</span> Ajustes</button>
-      </nav>
-      <div class="sidebar-bottom"><div class="mini-streak">✦ <b id="streakSide">0</b><span>días de constancia</span></div><p>Un paso a la vez.<br>Tu progreso cuenta.</p></div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div><div class="eyebrow" id="todayLabel">TU PLAN DE HOY</div><h1 id="pageTitle">Resumen</h1></div>
-        <div class="top-actions"><span class="day-pill" id="dayPill">DÍA 5 / 90</span><button class="avatar" id="profileBtn" title="Perfil">A</button></div>
-      </header>
-
-      <section class="page active" id="page-home">
-        <div class="hero">
-          <div class="hero-copy"><div class="eyebrow light">TU CAMBIO, A TU RITMO</div><h2>Pequeños pasos.<br><em>Grandes cambios.</em></h2><p>Hoy no se trata de hacerlo perfecto. Se trata de seguir cuidándote.</p><button class="primary-btn" data-go="workouts">Ver entrenamiento <span>→</span></button></div>
-          <div class="hero-art" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="hero-ring"></div><div class="hero-number">90<span>DÍAS</span></div><div class="spark">✦</div></div>
-        </div>
-        <div class="section-heading"><div><div class="eyebrow">VISTA GENERAL</div><h2>Tu progreso</h2></div><span class="muted" id="todayDate"></span></div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-icon purple">◷</div><div class="stat-label">Días registrados</div><strong id="statDays">1</strong><small>desde que comenzaste</small></article>
-          <article class="stat-card"><div class="stat-icon green">✓</div><div class="stat-label">Entrenamientos</div><strong id="statWorkouts">1</strong><small>sesiones completadas</small></article>
-          <article class="stat-card"><div class="stat-icon orange">✦</div><div class="stat-label">Constancia</div><strong id="statRate">—</strong><small>de días con actividad</small></article>
-          <article class="stat-card"><div class="stat-icon blue">◉</div><div class="stat-label">Agua de hoy</div><strong id="waterStat">0 ml</strong><small id="waterGoalText">meta diaria editable</small></article>
-        </div>
-        <div class="home-grid">
-          <article class="panel today-panel"><div class="panel-head"><div><div class="eyebrow">SÁBADO · CARDIO SUAVE</div><h3>Tu día de hoy</h3></div><span class="status-chip neutral" id="todayStatus">Sin entrenar</span></div><p id="todayMessage">Hoy no hiciste ejercicio. Está bien: registra el día con honestidad y mañana puedes continuar.</p><div class="today-actions"><button class="primary-btn" id="markDone">Marcar entrenamiento</button><button class="ghost-btn" id="markRest">Registrar día sin ejercicio</button></div></article>
-          <article class="panel water-panel"><div class="panel-head"><div><div class="eyebrow">HIDRATACIÓN</div><h3>Agua diaria</h3></div><span class="water-drop">滴</span></div><div class="water-progress"><div class="water-fill" id="waterFill"></div></div><div class="water-numbers"><strong id="waterAmount">0 ml</strong><span id="waterGoal">Meta: 2000 ml</span></div><div class="water-actions"><button class="ghost-btn" id="addWater">+ 1 vaso (704 ml)</button><button class="tiny-btn" id="undoWater">Deshacer</button></div></article>
-        </div>
-        <div class="section-heading compact"><div><div class="eyebrow">TU SEMANA</div><h2>Actividad reciente</h2></div><button class="text-btn" data-go="calendar">Ver calendario →</button></div>
-        <div class="week-strip" id="weekStrip"></div>
-        <div class="note-banner"><span>✧</span><div><b>Recuerda escuchar a tu cuerpo</b><p>Si aparece dolor, detén ese ejercicio. No necesitas aguantar molestias para progresar.</p></div></div>
-      </section>
-
-      <section class="page" id="page-workouts">
-        <div class="page-intro"><div><div class="eyebrow">PLAN DE 90 DÍAS</div><h2>Entrena a tu ritmo</h2><p>Rutinas de principiante, sin saltos ni cargas pesadas. Descansa cuando lo necesites.</p></div><span class="phase-pill">FASE 1 · ADAPTACIÓN</span></div>
-        <div class="routine-days" id="routineDays"></div>
-        <div class="section-heading"><div><div class="eyebrow">BIBLIOTECA DE MOVIMIENTOS</div><h2>Aprende cada ejercicio</h2></div><span class="muted">Guías visuales</span></div>
-        <div class="filter-row" id="exerciseFilters"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Piernas">Piernas</button><button class="filter" data-filter="Brazos">Brazos</button><button class="filter" data-filter="Movilidad">Movilidad</button><button class="filter" data-filter="Abdomen">Abdomen suave</button></div>
-        <div class="exercise-grid" id="exerciseGrid"></div>
-      </section>
-
-      <section class="page" id="page-calendar">
-        <div class="page-intro"><div><div class="eyebrow">SEGUIMIENTO</div><h2>Tu calendario</h2><p>Registra lo que pasó cada día. Los días sin registro no se marcan como fallidos.</p></div><div class="legend"><span><i class="dot done"></i> Hecho</span><span><i class="dot missed"></i> No hice</span><span><i class="dot unknown"></i> Sin registro</span></div></div>
-        <div class="calendar-layout"><article class="panel calendar-panel"><div class="calendar-head"><button class="tiny-btn" id="prevMonth">‹</button><h3 id="monthTitle">Noviembre 2026</h3><button class="tiny-btn" id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div></article><article class="panel day-detail"><div class="eyebrow">DETALLE DEL DÍA</div><h3 id="selectedDateTitle">Sábado, 21 de noviembre</h3><div id="selectedDayInfo"></div><div class="detail-actions"><button class="primary-btn" id="calendarDone">Marcar como hecho</button><button class="ghost-btn" id="calendarMissed">Marcar con X</button><button class="tiny-btn" id="calendarClear">Quitar registro</button></div></article></div>
-        <div class="note-banner"><span>ⓘ</span><div><b>Cómo leer el calendario</b><p>✓ completado · X no hiciste ejercicio · — todavía no hay información registrada. Puedes corregir cualquier fecha.</p></div></div>
-      </section>
-
-      <section class="page" id="page-history">
-        <div class="page-intro"><div><div class="eyebrow">TU CAMINO</div><h2>Historial personal</h2><p>Un registro de tu comienzo y de las actividades que has confirmado.</p></div><button class="ghost-btn" id="exportBtn">↓ Exportar historial</button></div>
-        <div class="timeline" id="timeline"></div>
-        <article class="panel history-note"><div class="eyebrow">ACERCA DEL HISTORIAL INICIAL</div><p>Se ha cargado el contexto disponible de nuestras conversaciones: el inicio del plan el 17 de noviembre de 2026, los ejercicios adicionales de brazos y abdomen que confirmaste haber realizado el 18 de noviembre, y que el 21 de noviembre no entrenaste. Las fechas sin confirmación quedan como “sin registro”; no asumimos que entrenaste.</p></article>
-      </section>
-
-      <section class="page" id="page-settings">
-        <div class="page-intro"><div><div class="eyebrow">PERSONALIZACIÓN</div><h2>Ajusta Fit90</h2><p>Adapta las metas a tus hábitos.</p></div></div>
-        <div class="settings-grid">
-          <article class="panel settings-card"><div class="eyebrow">TU PLAN</div><label>Fecha de inicio<input type="date" id="startDate"></label><label>Nombre para mostrar<input type="text" id="userName" placeholder="Mi nombre"></label><label>Meta diaria de agua (ml)<input type="number" id="waterGoalInput" min="500" max="5000" step="100"></label><label>Tamaño de tu vaso (ml)<input type="number" id="glassSize" min="100" max="1500" step="10"></label><button class="primary-btn" id="saveSettings">Guardar cambios</button></article>
-          <article class="panel settings-card"><div class="eyebrow">RECORDATORIOS</div><label class="switch-row">Activar avisos de descanso<input type="checkbox" id="notifications"></label><p class="muted">Los avisos dependen de los permisos del navegador y de las restricciones de batería de Android. No son alarmas garantizadas si el navegador está cerrado.</p><button class="ghost-btn" id="notifyTest">Probar notificación</button><div class="divider"></div><button class="danger-btn" id="resetData">Borrar datos de esta app</button></article>
-        </div>
-        <div class="note-banner"><span>▣</span><div><b>Privacidad de tus datos</b><p>Los registros se guardan en este dispositivo. Exporta una copia periódicamente; si borras los datos del navegador, podrías perder el historial.</p></div></div>
-      </section>
-
-      <footer class="footer">FIT90 <span>·</span> PROGRESO REAL, A TU RITMO</footer>
-    </main>
-  </div>
-  <nav class="mobile-nav">
-    <button class="active" data-page="home"><span>◫</span>Inicio</button><button data-page="workouts"><span>✦</span>Rutinas</button><button data-page="calendar"><span>▦</span>Calendario</button><button data-page="history"><span>◷</span>Historial</button><button data-page="settings"><span>⚙</span>Ajustes</button>
-  </nav>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><title>Fit90 Pro</title></head>
+<body><div class="shell">
+<aside class="side"><div class="brand"><b>F</b><span>FIT<strong>90</strong><small>YOUR STRONGER SELF</small></span></div><nav><button data-page="home" class="active">◫　Inicio</button><button data-page="plans">✦　Mis rutinas</button><button data-page="calendar">▦　Calendario</button><button data-page="history">◷　Historial</button><button data-page="settings">⚙　Ajustes</button><button data-page="resources">▶　Videos y técnica</button></nav><div class="sidefoot">CONSTANCIA<br><b id="streak">0</b> sesiones completadas</div></aside>
+<main><header><div><small id="dateLine">TU PLAN DE HOY</small><h1 id="heading">Hola, vamos paso a paso</h1></div><span class="daycount" id="dayCount">DÍA 7 / 90</span></header>
+<section id="home" class="page active">
+ <div class="hero"><div><small>FIT90 · TU PLAN PERSONAL</small><h2>Hoy es <em id="todayName">lunes</em>.</h2><p id="todayPlan">Tu entrenamiento de hoy te espera.</p><button class="primary" id="startToday">Ver mi rutina completa　→</button></div><div class="hero-art">90<small>DÍAS</small></div></div>
+ <div class="sectiontitle"><div><small>PLAN SEMANAL</small><h2>¿Qué toca cada día?</h2></div><span class="hint">Toca un día para abrir su rutina</span></div>
+ <div class="week" id="weekCards"></div>
+ <div class="stats"><article><small>SESIONES HECHAS</small><b id="totalDone">0</b></article><article><small>MINUTOS ACTIVOS</small><b id="totalMinutes">0</b></article><article><small>AGUA HOY</small><b id="waterToday">0 ml</b></article></div>
+ <div class="notice"><b>Entrena con inteligencia</b><p>El objetivo es terminar con energía de esfuerzo moderado, no con dolor. Si una molestia aparece o aumenta, detente y cambia ese movimiento.</p></div>
+</section>
+<section id="plans" class="page"><div class="intro"><small>PLAN DE 7 DÍAS · FASE DE ADAPTACIÓN PROGRESIVA</small><h2>Selecciona tu entrenamiento</h2><p>Sesiones aproximadas de 25 a 40 minutos según descansos y ritmo. El jueves es recuperación y el domingo descanso.</p></div><div id="planList" class="planlist"></div></section>
+<section id="routine" class="page"><button class="back" id="backPlans">← Volver a mis rutinas</button><div class="routine-head"><small id="routineKicker">ENTRENAMIENTO DEL DÍA</small><h2 id="routineTitle">Rutina</h2><p id="routineDesc"></p><div class="routine-meta"><span id="routineTime">30–35 min</span><span id="routineLevel">Principiante progresivo</span></div></div><div class="progressbox"><div><b id="progressLabel">0 de 0 ejercicios</b><span id="progressPct">0%</span></div><div class="bar"><i id="progressBar"></i></div></div><div id="routineParts"></div><div class="rest-control"><button class="outline" id="restStart">Iniciar descanso · 45 s</button><b id="restClock">00:45</b></div><div class="finishbox"><p>Cuando termines todos los bloques, registra tu sesión para que aparezca en el calendario y en tu historial.</p><button class="primary" id="finishRoutine">Completar entrenamiento</button><button class="outline" id="savePartial">Guardar como sesión parcial</button></div></section>
+<section id="calendar" class="page"><div class="intro"><small>SEGUIMIENTO DE 90 DÍAS</small><h2>Calendario de actividad</h2><p>✓ entrenaste · X no hiciste ejercicio · · sin registro. Selecciona cualquier fecha para cambiarla.</p></div><div class="calendar panel"><div class="calhead"><button id="prev">‹</button><h3 id="month"></h3><button id="next">›</button></div><div id="calgrid" class="calgrid"></div></div><div class="panel selected"><h3 id="selectedDate"></h3><p id="selectedInfo"></p><div class="actions"><button class="primary" id="markDone">✓ Hice ejercicio</button><button class="outline" id="markMissed">X No hice</button><button class="ghost" id="clearDay">Quitar marca</button></div></div></section>
+<section id="history" class="page"><div class="intro"><small>TU PROGRESO</small><h2>Historial de entrenamiento</h2><p>Solo se registran como completadas las sesiones que confirmes.</p></div><div id="historyList" class="history"></div><button class="outline" id="export">Exportar historial</button></section>
+<section id="resources" class="page"><div class="intro"><small>REFERENCIAS QUE COMPARTISTE</small><h2>Videos y técnica</h2><p>Guarda aquí tus referencias para abrirlas mientras revisas los ejercicios. Los enlaces de Instagram pueden requerir iniciar sesión.</p></div><div class="panel resource"><h3>Canal de Diana Conforti Fit</h3><p>Revisa las rutinas y elige movimientos que puedas hacer con buena técnica y sin dolor.</p><a href="https://www.youtube.com/@dianaconfortifit" target="_blank" rel="noopener">▶ Abrir canal de YouTube</a></div><div class="panel resource"><h3>Tus 12 videos de Instagram</h3><p>Los enlaces quedan guardados como referencias. No se han clasificado por grupo muscular porque Instagram no permitió comprobar el contenido de cada Reel.</p><div class="resource-links"><a href="https://www.instagram.com/reel/DdmFV8AzHvX/" target="_blank" rel="noopener">▶ Abrir Reel 1</a><a href="https://www.instagram.com/reel/DgLWcaQoaRd/" target="_blank" rel="noopener">▶ Abrir Reel 2</a><a href="https://www.instagram.com/reel/DdThxmAzCuH/" target="_blank" rel="noopener">▶ Abrir Reel 3</a><a href="https://www.instagram.com/reel/Dd4ghuettvi/" target="_blank" rel="noopener">▶ Abrir Reel 4</a><a href="https://www.instagram.com/reel/DfUsAkmInOw/" target="_blank" rel="noopener">▶ Abrir Reel 5</a><a href="https://www.instagram.com/reel/DgIot2fuC7g/" target="_blank" rel="noopener">▶ Abrir Reel 6</a><a href="https://www.instagram.com/reel/Dc6Msaqu2To/" target="_blank" rel="noopener">▶ Abrir Reel 7</a><a href="https://www.instagram.com/reel/Dd_0iyCNAX1/" target="_blank" rel="noopener">▶ Abrir Reel 8</a><a href="https://www.instagram.com/reel/DfJHOVPTMJf/" target="_blank" rel="noopener">▶ Abrir Reel 9</a><a href="https://www.instagram.com/reel/Dd9KfLKxCwd/" target="_blank" rel="noopener">▶ Abrir Reel 10</a><a href="https://www.instagram.com/reel/DextYKbIcg2/" target="_blank" rel="noopener">▶ Abrir Reel 11</a><a href="https://www.instagram.com/reel/Df_Y_sQySLa/" target="_blank" rel="noopener">▶ Abrir Reel 12</a></div></div><div class="notice"><b>Reglas rápidas de técnica</b><ul><li>En movimientos de pie, empieza con los pies aproximadamente al ancho de las caderas, no pegados, salvo que el ejercicio indique otra postura.</li><li>Las rodillas deben seguir la dirección de los dedos de los pies; evita que se metan hacia dentro.</li><li>No fuerces profundidad ni amplitud. Usa una silla estable para apoyarte.</li><li>Respira continuamente; no rebotes ni hagas movimientos bruscos.</li><li>Por tus molestias previas, no añadimos sentadillas, saltos, planchas ni cargas pesadas hasta tener una evaluación y saber qué toleras.</li></ul></div></section>
+<section id="settings" class="page"><div class="intro"><small>PERSONALIZACIÓN</small><h2>Ajustes</h2></div><div class="panel settings"><label>Fecha de inicio<input id="startDate" type="date"></label><label>Nombre<input id="userName" placeholder="Tu nombre"></label><label>Meta de agua (ml)<input id="waterGoal" type="number" value="2000"></label><label>Tamaño del vaso (ml)<input id="glass" type="number" value="704"></label><button class="primary" id="saveSettings">Guardar cambios</button><p>Los registros se guardan localmente en este teléfono. Exporta una copia con frecuencia. Los días sin marca quedan como “sin registro”; no se consideran automáticamente días sin ejercicio.</p></div></section>
+<footer>FIT90 PRO · PROGRESO REAL, A TU RITMO</footer></main></div>
+<nav class="mobile"><button data-page="home">◫<small>Inicio</small></button><button data-page="plans">✦<small>Rutinas</small></button><button data-page="calendar">▦<small>Calendario</small></button><button data-page="history">◷<small>Historial</small></button><button data-page="settings">⚙<small>Ajustes</small></button><button data-page="resources">▶<small>Videos</small></button></nav><div id="toast"></div><script src="app.js"></script></body></html>
