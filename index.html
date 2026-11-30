@@ -1,20 +1,50 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><title>Fit90 Pro</title></head>
-<body><div class="shell">
-<aside class="side"><div class="brand"><b>F</b><span>FIT<strong>90</strong><small>YOUR STRONGER SELF</small></span></div><nav><button data-page="home" class="active">◫　Inicio</button><button data-page="plans">✦　Mis rutinas</button><button data-page="calendar">▦　Calendario</button><button data-page="history">◷　Historial</button><button data-page="settings">⚙　Ajustes</button><button data-page="resources">▶　Videos y técnica</button></nav><div class="sidefoot">CONSTANCIA<br><b id="streak">0</b> sesiones completadas</div></aside>
-<main><header><div><small id="dateLine">TU PLAN DE HOY</small><h1 id="heading">Hola, vamos paso a paso</h1></div><span class="daycount" id="dayCount">DÍA 7 / 90</span></header>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116"><link rel="manifest" href="manifest.webmanifest">
+<title>Fit90 Pro</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">TU PROGRESO, TU FUERZA</div><h1>FIT<span>90</span></h1></div><div class="daypill" id="todayDate"></div></header>
+<nav class="tabs">
+<button class="tab active" data-tab="home">Inicio</button><button class="tab" data-tab="routines">Rutinas</button><button class="tab" data-tab="calendar">Calendario</button><button class="tab" data-tab="history">Historial</button><button class="tab" data-tab="settings">Ajustes</button>
+</nav>
+<main>
 <section id="home" class="page active">
- <div class="hero"><div><small>FIT90 · TU PLAN PERSONAL</small><h2>Hoy es <em id="todayName">lunes</em>.</h2><p id="todayPlan">Tu entrenamiento de hoy te espera.</p><button class="primary" id="startToday">Ver mi rutina completa　→</button></div><div class="hero-art">90<small>DÍAS</small></div></div>
- <div class="sectiontitle"><div><small>PLAN SEMANAL</small><h2>¿Qué toca cada día?</h2></div><span class="hint">Toca un día para abrir su rutina</span></div>
- <div class="week" id="weekCards"></div>
- <div class="stats"><article><small>SESIONES HECHAS</small><b id="totalDone">0</b></article><article><small>MINUTOS ACTIVOS</small><b id="totalMinutes">0</b></article><article><small>AGUA HOY</small><b id="waterToday">0 ml</b></article></div>
- <div class="notice"><b>Entrena con inteligencia</b><p>El objetivo es terminar con energía de esfuerzo moderado, no con dolor. Si una molestia aparece o aumenta, detente y cambia ese movimiento.</p></div>
+<div class="hero"><div class="eyebrow">ENTRENAMIENTO DE HOY</div><h2 id="homeDay">—</h2><p id="homeFocus">—</p><div class="herofoot"><span id="homeDuration">—</span><button id="startToday" class="primary">Comenzar rutina →</button></div></div>
+<div class="stats"><div class="stat"><b id="streak">0</b><small>Racha actual</small></div><div class="stat"><b id="doneCount">0</b><small>Días entrenados</small></div><div class="stat"><b>90</b><small>Días de plan</small></div></div>
+<h3>Tu semana</h3><div id="weekGrid" class="weekgrid"></div>
+<div class="panel"><h3>Objetivo de hoy</h3><p id="todayTip">Completa la rutina a tu ritmo. La técnica vale más que la velocidad.</p></div>
 </section>
-<section id="plans" class="page"><div class="intro"><small>PLAN DE 7 DÍAS · FASE DE ADAPTACIÓN PROGRESIVA</small><h2>Selecciona tu entrenamiento</h2><p>Sesiones aproximadas de 25 a 40 minutos según descansos y ritmo. El jueves es recuperación y el domingo descanso.</p></div><div id="planList" class="planlist"></div></section>
-<section id="routine" class="page"><button class="back" id="backPlans">← Volver a mis rutinas</button><div class="routine-head"><small id="routineKicker">ENTRENAMIENTO DEL DÍA</small><h2 id="routineTitle">Rutina</h2><p id="routineDesc"></p><div class="routine-meta"><span id="routineTime">30–35 min</span><span id="routineLevel">Principiante progresivo</span></div></div><div class="progressbox"><div><b id="progressLabel">0 de 0 ejercicios</b><span id="progressPct">0%</span></div><div class="bar"><i id="progressBar"></i></div></div><div id="routineParts"></div><div class="rest-control"><button class="outline" id="restStart">Iniciar descanso · 45 s</button><b id="restClock">00:45</b></div><div class="finishbox"><p>Cuando termines todos los bloques, registra tu sesión para que aparezca en el calendario y en tu historial.</p><button class="primary" id="finishRoutine">Completar entrenamiento</button><button class="outline" id="savePartial">Guardar como sesión parcial</button></div></section>
-<section id="calendar" class="page"><div class="intro"><small>SEGUIMIENTO DE 90 DÍAS</small><h2>Calendario de actividad</h2><p>✓ entrenaste · X no hiciste ejercicio · · sin registro. Selecciona cualquier fecha para cambiarla.</p></div><div class="calendar panel"><div class="calhead"><button id="prev">‹</button><h3 id="month"></h3><button id="next">›</button></div><div id="calgrid" class="calgrid"></div></div><div class="panel selected"><h3 id="selectedDate"></h3><p id="selectedInfo"></p><div class="actions"><button class="primary" id="markDone">✓ Hice ejercicio</button><button class="outline" id="markMissed">X No hice</button><button class="ghost" id="clearDay">Quitar marca</button></div></div></section>
-<section id="history" class="page"><div class="intro"><small>TU PROGRESO</small><h2>Historial de entrenamiento</h2><p>Solo se registran como completadas las sesiones que confirmes.</p></div><div id="historyList" class="history"></div><button class="outline" id="export">Exportar historial</button></section>
-<section id="resources" class="page"><div class="intro"><small>REFERENCIAS QUE COMPARTISTE</small><h2>Videos y técnica</h2><p>Guarda aquí tus referencias para abrirlas mientras revisas los ejercicios. Los enlaces de Instagram pueden requerir iniciar sesión.</p></div><div class="panel resource"><h3>Canal de Diana Conforti Fit</h3><p>Revisa las rutinas y elige movimientos que puedas hacer con buena técnica y sin dolor.</p><a href="https://www.youtube.com/@dianaconfortifit" target="_blank" rel="noopener">▶ Abrir canal de YouTube</a></div><div class="panel resource"><h3>Tus 12 videos de Instagram</h3><p>Los enlaces quedan guardados como referencias. No se han clasificado por grupo muscular porque Instagram no permitió comprobar el contenido de cada Reel.</p><div class="resource-links"><a href="https://www.instagram.com/reel/DdmFV8AzHvX/" target="_blank" rel="noopener">▶ Abrir Reel 1</a><a href="https://www.instagram.com/reel/DgLWcaQoaRd/" target="_blank" rel="noopener">▶ Abrir Reel 2</a><a href="https://www.instagram.com/reel/DdThxmAzCuH/" target="_blank" rel="noopener">▶ Abrir Reel 3</a><a href="https://www.instagram.com/reel/Dd4ghuettvi/" target="_blank" rel="noopener">▶ Abrir Reel 4</a><a href="https://www.instagram.com/reel/DfUsAkmInOw/" target="_blank" rel="noopener">▶ Abrir Reel 5</a><a href="https://www.instagram.com/reel/DgIot2fuC7g/" target="_blank" rel="noopener">▶ Abrir Reel 6</a><a href="https://www.instagram.com/reel/Dc6Msaqu2To/" target="_blank" rel="noopener">▶ Abrir Reel 7</a><a href="https://www.instagram.com/reel/Dd_0iyCNAX1/" target="_blank" rel="noopener">▶ Abrir Reel 8</a><a href="https://www.instagram.com/reel/DfJHOVPTMJf/" target="_blank" rel="noopener">▶ Abrir Reel 9</a><a href="https://www.instagram.com/reel/Dd9KfLKxCwd/" target="_blank" rel="noopener">▶ Abrir Reel 10</a><a href="https://www.instagram.com/reel/DextYKbIcg2/" target="_blank" rel="noopener">▶ Abrir Reel 11</a><a href="https://www.instagram.com/reel/Df_Y_sQySLa/" target="_blank" rel="noopener">▶ Abrir Reel 12</a></div></div><div class="notice"><b>Reglas rápidas de técnica</b><ul><li>En movimientos de pie, empieza con los pies aproximadamente al ancho de las caderas, no pegados, salvo que el ejercicio indique otra postura.</li><li>Las rodillas deben seguir la dirección de los dedos de los pies; evita que se metan hacia dentro.</li><li>No fuerces profundidad ni amplitud. Usa una silla estable para apoyarte.</li><li>Respira continuamente; no rebotes ni hagas movimientos bruscos.</li><li>Por tus molestias previas, no añadimos sentadillas, saltos, planchas ni cargas pesadas hasta tener una evaluación y saber qué toleras.</li></ul></div></section>
-<section id="settings" class="page"><div class="intro"><small>PERSONALIZACIÓN</small><h2>Ajustes</h2></div><div class="panel settings"><label>Fecha de inicio<input id="startDate" type="date"></label><label>Nombre<input id="userName" placeholder="Tu nombre"></label><label>Meta de agua (ml)<input id="waterGoal" type="number" value="2000"></label><label>Tamaño del vaso (ml)<input id="glass" type="number" value="704"></label><button class="primary" id="saveSettings">Guardar cambios</button><p>Los registros se guardan localmente en este teléfono. Exporta una copia con frecuencia. Los días sin marca quedan como “sin registro”; no se consideran automáticamente días sin ejercicio.</p></div></section>
-<footer>FIT90 PRO · PROGRESO REAL, A TU RITMO</footer></main></div>
-<nav class="mobile"><button data-page="home">◫<small>Inicio</small></button><button data-page="plans">✦<small>Rutinas</small></button><button data-page="calendar">▦<small>Calendario</small></button><button data-page="history">◷<small>Historial</small></button><button data-page="settings">⚙<small>Ajustes</small></button><button data-page="resources">▶<small>Videos</small></button></nav><div id="toast"></div><script src="app.js"></script></body></html>
+<section id="routines" class="page">
+<div class="sectionhead"><div><div class="eyebrow">PLAN SEMANAL</div><h2>Mis rutinas</h2></div></div>
+<div id="routineList" class="routine-list"></div>
+</section>
+<section id="session" class="page">
+<button class="back" id="backRoutines">← Volver a rutinas</button>
+<div class="sessionhead"><div class="eyebrow" id="sessionTag">RUTINA</div><h2 id="sessionTitle"></h2><p id="sessionDesc"></p></div>
+<div class="sessionprogress"><div><span id="progressLabel">0 de 0 ejercicios</span><b id="progressPct">0%</b></div><div class="bar"><i id="progressBar"></i></div></div>
+<div id="sessionContent"></div>
+<div class="timerbox"><div><div class="eyebrow">TEMPORIZADOR DE DESCANSO</div><strong id="clock">00:45</strong></div><div class="timerbuttons"><button class="outline" id="restStart">Iniciar 45 s</button><button class="outline" id="restReset">Reiniciar</button></div></div>
+<div class="finishrow"><button class="primary wide" id="finishWorkout">Guardar entrenamiento</button><button class="outline wide" id="markRest">Marcar día sin ejercicio</button></div>
+</section>
+<section id="calendar" class="page">
+<div class="eyebrow">CONSTANCIA, NO PERFECCIÓN</div><h2>Calendario</h2>
+<div class="monthbar"><button class="outline" id="prevMonth">‹</button><b id="monthLabel"></b><button class="outline" id="nextMonth">›</button></div>
+<div class="calgrid" id="calendarGrid"></div><p class="legend"><span class="yes">✓</span> Entrenamiento completado　<span class="no">×</span> Día sin ejercicio　<span class="empty">·</span> Sin registro</p>
+</section>
+<section id="history" class="page">
+<div class="eyebrow">TUS AVANCES</div><h2>Historial</h2><div id="historyList"></div>
+<button class="outline wide" id="exportData">Exportar respaldo JSON</button>
+</section>
+<section id="settings" class="page">
+<div class="eyebrow">PERSONALIZA TU PLAN</div><h2>Ajustes</h2>
+<div class="panel"><label>Nombre <input id="userName" placeholder="Tu nombre"></label><label>Fecha de inicio <input id="startDate" type="date"></label><label>Meta diaria de agua (ml) <input id="waterGoal" type="number" min="250" step="100"></label><button class="primary" id="saveSettings">Guardar ajustes</button></div>
+<div class="panel"><h3>Reglas para progresar</h3><ul><li>Empieza con el nivel que puedas controlar.</li><li>Cuando completes todas las series con buena técnica y sin dolor, aumenta 1–2 repeticiones o un poco de resistencia.</li><li>Deja al menos 48 horas entre sesiones fuertes del mismo grupo muscular.</li><li>Si aparece dolor agudo, mareo o falta de aire inusual, detente.</li></ul></div>
+<div class="panel"><h3>Sobre tu brazo izquierdo</h3><p>Comienza los ejercicios unilaterales con el lado izquierdo. Haz con el derecho el mismo número de repeticiones que logres con buena técnica en el izquierdo. No entrenes hasta el fallo ni dupliques repeticiones para compensar.</p></div>
+</section>
+</main>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>

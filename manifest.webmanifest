@@ -1,17 +1,1 @@
-{
-  "name": "Fit90 Pro",
-  "short_name": "Fit90",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#0c111b",
-  "theme_color": "#101522",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Fit90 Pro","short_name":"Fit90","start_url":"./","display":"standalone","background_color":"#101116","theme_color":"#101116","description":"Tu plan personal de fuerza, cardio y progreso."}
