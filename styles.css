@@ -47,3 +47,18 @@ main{max-width:900px;margin:auto;padding:6px 16px}.page{display:none}.page.activ
   .routine-card{align-items:flex-start;padding:12px}
   .routine-card button{padding:9px 10px;font-size:11px}
 }
+
+/* Ilustraciones específicas: dos posiciones claras por ejercicio */
+.guide-art{height:245px;padding:5px;background:linear-gradient(145deg,#202a38,#151a23)}
+.guide-art svg{max-width:420px;overflow:visible}
+.guide-art .pose-panel{fill:#252e3d;stroke:#465267;stroke-width:1}
+.guide-art .pose-label{fill:#c9f36b;font-size:8px;font-weight:800;letter-spacing:1px}
+.guide-art .limb{fill:none;stroke:#f1d0b4;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.guide-art .skin{fill:#f1d0b4;stroke:#f1d0b4}
+.guide-art .motion-arrow{fill:none;stroke:#c9f36b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 4;animation:arrowFlow 1.2s linear infinite}
+.guide-art .art-heading{fill:#aeb8c9;font-size:7px;font-weight:700;letter-spacing:1px}
+.guide-art .art-caption{fill:#f1f4f8;font-size:7px;font-weight:600}
+.guide-art .floor{stroke:#65748b;stroke-width:1;opacity:.5}
+.guide-art .breath{fill:none;stroke:#c9f36b;stroke-width:3;stroke-dasharray:3 4}
+@keyframes arrowFlow{to{stroke-dashoffset:-16}}
+@media(max-width:390px){.guide-art{height:225px}.guide-art .art-caption{font-size:6.5px}}
