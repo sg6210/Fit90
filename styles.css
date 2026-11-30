@@ -17,3 +17,33 @@ main{max-width:900px;margin:auto;padding:6px 16px}.page{display:none}.page.activ
 @media(min-width:700px){.guided-workout{padding:22px}.guide-art{height:230px}.guide-actions{grid-template-columns:2fr 1fr 1fr}.guide-actions .primary{grid-column:auto}}
 
 .notation{margin:10px 0 14px;padding:12px 14px}.notation b{color:var(--lime);font-size:13px}.notation p{margin:7px 0 0;font-size:12px;line-height:1.5;color:#c0c3ce}.notation strong{color:#f3f5f8}
+
+/* Ajustes visuales y responsive de la pantalla principal */
+.hero{position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.hero .eyebrow{color:#c6f36a}
+.herofoot{flex-wrap:wrap}
+.herofoot .primary{min-width:155px}
+.stats{align-items:stretch}
+.stat{min-width:0}
+.stat b{font-size:clamp(19px,5vw,24px)}
+.weekgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.weekday{min-width:0;padding:11px 2px}
+.weekday strong{font-size:clamp(9px,2.5vw,11px)}
+.weekday span{font-size:15px}
+.routine-card{min-height:88px}
+.routine-card h3{font-size:15px;line-height:1.3}
+.routine-card p{line-height:1.45}
+.tab{font-size:12px}
+@media(max-width:420px){
+  .top{padding:18px 16px 12px}
+  main{padding:6px 12px}
+  .hero{padding:18px;border-radius:18px}
+  .hero h2{font-size:26px}
+  .herofoot{align-items:stretch;flex-direction:column}
+  .herofoot .primary{width:100%}
+  .stats{gap:6px}
+  .stat{padding:11px 8px}
+  .stat small{font-size:10px}
+  .routine-card{align-items:flex-start;padding:12px}
+  .routine-card button{padding:9px 10px;font-size:11px}
+}
