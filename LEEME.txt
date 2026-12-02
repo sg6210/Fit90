@@ -1,21 +1,27 @@
-# Fit90: dos modos de entrenamiento
+FIT90 - ARCHIVOS DE ACTUALIZACIÓN
 
-Este paquete conserva las rutinas, calendario, historial y ajustes actuales. Añade un selector entre:
+Sube estos TRES archivos a la raíz de tu repositorio sg6210/Fit90, en la rama main:
 
-- **Rutina actual:** mantiene la lista completa de ejercicios y permite tocar un ejercicio para mostrarlo en la entrenadora.
-- **Entrenadora virtual:** oculta la lista y deja la demostración guiada con temporizador, series, descansos y navegación que ya incorpora Fit90.
-- **Voz:** botón para escuchar el nombre, descripción, técnica y recordatorio de respiración usando la voz del navegador.
+1. index.html
+2. fit90-plan.js (archivo nuevo)
+3. sw.js
 
-## Cómo instalarlo en tu repositorio
+Al subirlos, elige "Replace file" para index.html y sw.js, y "Add file" para fit90-plan.js.
 
-1. Haz una copia de seguridad de tu carpeta actual de Fit90.
-2. En GitHub, abre el repositorio `sg6210/Fit90`.
-3. Reemplaza `index.html` por el `index.html` de este paquete.
-4. Sube el archivo nuevo `fit90-modes.js` a la raíz del repositorio, al mismo nivel que `app.js`.
-5. Reemplaza `sw.js` por el `sw.js` de este paquete.
-6. **No reemplaces `app.js`, `styles.css` ni `manifest.webmanifest`.** Se conservan los que ya tienes.
-7. Espera a que GitHub Pages termine de publicar y abre la página. Si ves la versión anterior, fuerza una recarga con Ctrl + F5 o cierra y vuelve a abrir la PWA.
+NO reemplaces ni borres:
+- app.js
+- styles.css
+- fit90-modes.js
+- manifest.webmanifest
 
-## Importante sobre la demostración
+El index.html incluido conserva la estructura original de Fit90 y carga los dos complementos: fit90-modes.js y fit90-plan.js.
 
-Esta versión reutiliza la ilustración animada y el sistema de temporizador que ya tiene tu Fit90. No es todavía una entrenadora humana 3D realista. La voz depende de las voces españolas disponibles en el navegador y puede variar entre dispositivos.
+La actualización agrega la planificación semanal para principiante sin flexiones, trabajo gradual de manos y muñecas, abdomen y tren superior, y uso de una sola botella con poca agua al inicio.
+
+IMPORTANTE SOBRE LA ENTRENADORA 3D:
+Esta actualización conserva la demostración animada que ya existe en Fit90; no incluye todavía una mujer 3D realista. Para eso hace falta añadir un modelo 3D humano (archivo .glb/.gltf) con animaciones compatibles. No quiero decirte que ya está integrada si aún no lo está.
+
+Después de publicar:
+- Abre Fit90 en Chrome.
+- Actualiza la página.
+- Si sigue mostrando la versión anterior, cierra la PWA y vuelve a abrirla. También puedes borrar los datos/caché del sitio desde Chrome.
